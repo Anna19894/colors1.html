@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Палитра "Кельтский узел"</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #be185d 0%, #881337 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            font-size: 3em;
+            color: #881337;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 1.2em;
+            margin-bottom: 50px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        
+        .section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            color: #334155;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #fce7f3;
+            font-weight: 700;
+        }
+        
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .color-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .color-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .color-sample {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .color-info {
+            padding: 20px;
+            background: #f8fafc;
+        }
+        
+        .color-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+        
+        .color-code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            color: #64748b;
+            margin-bottom: 5px;
+            font-weight: 400;
+        }
+        
+        .gradient-showcase {
+            margin-top: 30px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .gradient-bar {
+            height: 120px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .gradient-label {
+            color: white;
+            font-size: 1.3em;
+            font-weight: 600;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+            z-index: 1;
+            letter-spacing: 0.5px;
+        }
+        
+        .combo-section {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+        
+        .combo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 25px;
+        }
+        
+        .combo-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        
+        .combo-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4em;
+            color: #be185d;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .combo-colors {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .combo-color {
+            flex: 1;
+            height: 80px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .combo-desc {
+            color: #475569;
+            font-size: 0.95em;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+        
+        .tip-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #f59e0b;
+            margin-top: 30px;
+        }
+        
+        .tip-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3em;
+            color: #92400e;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .tip-text {
+            color: #78350f;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+        
+        .color-group {
+            margin-bottom: 40px;
+        }
+        
+        .group-subtitle {
+            font-size: 1.1em;
+            color: #64748b;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Палитра Кельтский узел</h1>
+        <p class="subtitle">Малиновые и серые оттенки для вашего пледа на кресло</p>
+        <p class="subtitle" style="font-size: 0.9em; margin-top: -30px; color: #94a3b8;">30.09.2025 © Вязать здорово | Магия узора | 2025</p>
+        
+        <!-- Малиновые оттенки -->
+        <div class="section">
+            <h2 class="section-title">Малиновая гамма — Яркие акценты</h2>
+            <div class="color-group">
+                <p class="group-subtitle">От нежной розы до глубокой вишни</p>
+                <div class="palette-grid">
+                    <div class="color-card">
+                        <div class="color-sample" style="background: #fecdd3;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Чайная роза</div>
+                            <div class="color-code">HEX: #fecdd3</div>
+                            <div class="color-code">RGB: 254, 205, 211</div>
+                        </div>
+                    </div>
+                    
+                    <div class="color-card">
+                        <div class="color-sample" style="background: #fb7185;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Лепесток розы</div>
+                            <div class="color-code">HEX: #fb7185</div>
+                            <div class="color-code">RGB: 251, 113, 133</div>
+                        </div>
+                    </div>
+                    
+                    <div class="color-card">
+                        <div class="color-sample" style="background: #f43f5e;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Фуксия</div>
+                            <div class="color-code">HEX: #f43f5e</div>
+                            <div class="color-code">RGB: 244, 63, 94</div>
+                        </div>
+                    </div>
+                    
+                    <div class="color-card">
+                        <div class="color-sample" style="background: #e11d48;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Малиновый</div>
+                            <div class="color-code">HEX: #e11d48</div>
+                            <div class="color-code">RGB: 225, 29, 72</div>
+                        </div>
+                    </div>
+                    
+                    <div class="color-card">
+                        <div class="color-sample" style="background: #be123c;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Вишнёвый</div>
+                            <div class="color-code">HEX: #be123c</div>
+                            <div class="color-code">RGB: 190, 18, 60</div>
+                        </div>
+                    </div>
+                    
+                    <div class="color-card">
+                        <div class="color-sample" style="background: #881337;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Бордовый</div>
+                            <div class="color-code">HEX: #881337</div>
+                            <div class="color-code">RGB: 136, 19, 55</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gradient-showcase">
+                <div class="gradient-bar" style="background: linear-gradient(90deg, #fecdd3 0%, #fb7185 20%, #f43f5e 40%, #e11d48 60%, #be123c 80%, #881337 100%);">
+                    <div class="gradient-label">Градиент от нежного к насыщенному</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Серые оттенки -->
+        <div class="section">
+            <h2 class="section-title">Серая гамма — Благородная сдержанность</h2>
+            <div class="color-group">
+                <p class="group-subtitle">От жемчужного до графитового</p>
+                <div class="palette-grid">
+                    <div class="color-card">
+                        <div class="color-sample" style="background: #f8fafc;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Молочный туман</div>
+                            <div class="color-code">HEX: #f8fafc</div>
+                            <div class="color-code">RGB: 248, 250, 252</div>
+                        </div>
+                    </div>
+                    
+                    <div class="color-card">
+                        <div class="color-sample" style="background: #e2e8f0;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Серебристый</div>
+                            <div class="color-code">HEX: #e2e8f0</div>
+                            <div class="color-code">RGB: 226, 232, 240</div>
+                        </div>
+                    </div>
+                    
+                    <div class="color-card">
+                        <div class="color-sample" style="background: #cbd5e1;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Жемчужный</div>
+                            <div class="color-code">HEX: #cbd5e1</div>
+                            <div class="color-code">RGB: 203, 213, 225</div>
+                        </div>
+                    </div>
+                    
+                    <div class="color-card">
+                        <div class="color-sample" style="background: #94a3b8;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Серый камень</div>
+                            <div class="color-code">HEX: #94a3b8</div>
+                            <div class="color-code">RGB: 148, 163, 184</div>
+                        </div>
+                    </div>
+                    
+                    <div class="color-card">
+                        <div class="color-sample" style="background: #64748b;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Графит</div>
+                            <div class="color-code">HEX: #64748b</div>
+                            <div class="color-code">RGB: 100, 116, 139</div>
+                        </div>
+                    </div>
+                    
+                    <div class="color-card">
+                        <div class="color-sample" style="background: #475569;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Антрацит</div>
+                            <div class="color-code">HEX: #475569</div>
+                            <div class="color-code">RGB: 71, 85, 105</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gradient-showcase">
+                <div class="gradient-bar" style="background: linear-gradient(90deg, #f8fafc 0%, #e2e8f0 20%, #cbd5e1 40%, #94a3b8 60%, #64748b 80%, #475569 100%);">
+                    <div class="gradient-label">Градиент от светлого к тёмному</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Дуохромные сочетания -->
+        <div class="section">
+            <h2 class="section-title">Дуохромные сочетания — Идеальные пары</h2>
+            
+            <div class="combo-section">
+                <div class="combo-grid">
+                    <div class="combo-card">
+                        <div class="combo-title">Классическая элегантность</div>
+                        <div class="combo-colors">
+                            <div class="combo-color" style="background: #e11d48;"></div>
+                            <div class="combo-color" style="background: #cbd5e1;"></div>
+                        </div>
+                        <div class="combo-desc">
+                            <strong>Малиновый + Жемчужный</strong><br>
+                            Идеальный контраст для узора Кельтский узел. Переплетения будут чёткими и выразительными, а сочетание выглядит изысканно.
+                        </div>
+                    </div>
+                    
+                    <div class="combo-card">
+                        <div class="combo-title">Современный шик</div>
+                        <div class="combo-colors">
+                            <div class="combo-color" style="background: #be123c;"></div>
+                            <div class="combo-color" style="background: #64748b;"></div>
+                        </div>
+                        <div class="combo-desc">
+                            <strong>Вишнёвый + Графит</strong><br>
+                            Глубокое, насыщенное сочетание. Отличный выбор для современных интерьеров в стиле лофт или минимализм.
+                        </div>
+                    </div>
+                    
+                    <div class="combo-card">
+                        <div class="combo-title">Нежная романтика</div>
+                        <div class="combo-colors">
+                            <div class="combo-color" style="background: #f43f5e;"></div>
+                            <div class="combo-color" style="background: #f8fafc;"></div>
+                        </div>
+                        <div class="combo-desc">
+                            <strong>Фуксия + Молочный туман</strong><br>
+                            Яркий акцент на белоснежном фоне. Узор выглядит воздушно, но при этом очень выразительно. Идеально для светлых интерьеров.
+                        </div>
+                    </div>
+                    
+                    <div class="combo-card">
+                        <div class="combo-title">Скандинавский стиль</div>
+                        <div class="combo-colors">
+                            <div class="combo-color" style="background: #fb7185;"></div>
+                            <div class="combo-color" style="background: #e2e8f0;"></div>
+                        </div>
+                        <div class="combo-desc">
+                            <strong>Лепесток розы + Серебристый</strong><br>
+                            Мягкое, деликатное сочетание. Узор остаётся читаемым, но выглядит нежно и уютно. Отлично для нордических интерьеров.
+                        </div>
+                    </div>
+                    
+                    <div class="combo-card">
+                        <div class="combo-title">Драматичный акцент</div>
+                        <div class="combo-colors">
+                            <div class="combo-color" style="background: #881337;"></div>
+                            <div class="combo-color" style="background: #94a3b8;"></div>
+                        </div>
+                        <div class="combo-desc">
+                            <strong>Бордовый + Серый камень</strong><br>
+                            Благородное, глубокое сочетание. Средний контраст создаёт элегантный эффект без излишней резкости. Для классических интерьеров.
+                        </div>
+                    </div>
+                    
+                    <div class="combo-card">
+                        <div class="combo-title">Винтажное очарование</div>
+                        <div class="combo-colors">
+                            <div class="combo-color" style="background: #be123c;"></div>
+                            <div class="combo-color" style="background: #fecdd3;"></div>
+                        </div>
+                        <div class="combo-desc">
+                            <strong>Вишнёвый + Чайная роза</strong><br>
+                            Монохромное сочетание в одной гамме. Создаёт эффект тон-в-тон с деликатным контрастом. Очень романтично и женственно.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Совет -->
+        <div class="tip-box">
+            <div class="tip-title">Совет от мастера</div>
+            <div class="tip-text">
+                Для узора Кельтский узел важен средний или высокий контраст между цветами, чтобы переплетения были хорошо видны. Проверьте сочетание: сфотографируйте мотки пряжи рядом и переведите в чёрно-белый режим. Если видна чёткая разница — отлично! <br><br>
+                <strong>Расход пряжи для пледа на кресло 100×140 см:</strong> примерно по 500-600 г каждого цвета (при толщине пряжи 250 м/100 г).<br><br>
+                <strong>Для размера 120×150 см:</strong> по 650-750 г каждого цвета.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
